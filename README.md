@@ -1,5 +1,7 @@
 ## Data Kernel (Redis ingest, Postgres-first)
 
+For the historical OKX order-flow backfill, see the [standalone Python harvester](okx_history/README.md). It does not depend on the Go, Redis, or Postgres components below.
+
 This project provides a resilient kernel for ingesting high-frequency financial market data from Redis Streams and persisting normalized timeseries events into Postgres. The kernel always uses Redis and Postgres. Filesystem spill is used only during Postgres connectivity loss and is automatically replayed to Postgres and erased on success.
 
 ### High-level goals
